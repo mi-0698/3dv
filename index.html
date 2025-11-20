@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Web 3D Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/loaders/FBXLoader.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+    <!-- 左：プロジェクトタブ -->
+    <div id="project-panel">
+        <div class="panel-header">
+            <span>プロジェクト</span>
+            <button id="create-folder">＋ フォルダ</button>
+            <input type="file" id="file-input" multiple>
+        </div>
+
+        <div id="project-list"></div>
+    </div>
+
+    <!-- 中央：3Dビュー -->
+    <div id="viewer">
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- 右：マテリアル設定 -->
+    <div id="material-panel">
+        <h3>マテリアル設定</h3>
+        <label>色 <input type="color" id="mat-color"></label>
+        <label>メタリック <input type="range" id="mat-metal" min="0" max="1" step="0.01"></label>
+        <label>粗さ <input type="range" id="mat-rough" min="0" max="1" step="0.01"></label>
+    </div>
+</div>
+
+<!-- スマホ版 UI -->
+<div id="mobile-buttons">
+    <button onclick="togglePanel('project-panel')">プロジェクト</button>
+    <button onclick="togglePanel('material-panel')">マテリアル</button>
+</div>
+
+<script src="project.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
